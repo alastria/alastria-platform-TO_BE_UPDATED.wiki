@@ -24,14 +24,17 @@ Alastria is a permissioned network, so in general in order to deploy a Smart Con
 Once you have your node connected to the Alastria network, deploying Smart Contracts is basically the same as with Ethereum (with a minor difference if you are deploying a private Smart Contract, as mentioned above).
 
 # How to install a "regular" node
-The process to install and connect a node to Alastria is very simple, and consists of the following steps, described in more detail in the Github address [https://github.com/alastria/alastria-node](https://github.com/alastria/alastria-node).
+The process to install and connect a node to Alastria is very simple, and consists of the following steps, described in more detail in the Github address [https://github.com/alastria/alastria-node](https://github.com/alastria/alastria-node):
 1. The new node owner installs the software in a machine (physical or virtual) that complies with the minimum requirements.
 2. The new node owner requests inclusion of the node into the network by creating a pull request with some of the information created during the installation process, including the unique address of the node (enode).
 3. The rest of the network nodes update automatically their permissioning information, and allow the new node to connect.
 4. The new node is already part of the Alastria network.
 
-The software for installation and detailed instructions can be found at: [https://github.com/alastria/alastria-node](https://github.com/alastria/alastria-node)
+The software for installation and detailed instructions can be found at: [https://github.com/alastria/alastria-node](https://github.com/alastria/alastria-node).
 
 # The status of the Testnet
+There is already an initial version of the Alastria Testnet composed of around 20 nodes from different entities, which is stable enough to enable deployment and testing of Smart Contracts.
 
-# Resources to know more
+Some information about the nodes in Alastria is public, and for the curious readers, you can see the information about the regular nodes that have requested inclusion in the Alastria Testnet here: [Alastria Regular Nodes](https://github.com/alastria/alastria-node/blob/develop/DIRECTORY_REGULAR.md).
+
+The network can be "visualized" in real time via a dedicated instance of the standard [Network Status Monitor](https://github.com/ethereum/wiki/wiki/Network-Status) running at [http://52.56.86.239:3000/](http://52.56.86.239:3000/).
