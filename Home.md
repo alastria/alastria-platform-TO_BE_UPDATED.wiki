@@ -9,9 +9,7 @@ This site describes the technical details of the Alastria Platform, the blockcha
 There may be several reasons why you came here. Choose the one you are most interested in:
 
 ### You want to know how to develop and deploy Dapps on the Alastria Testnet
-We have started with Quorum, an enterprise-focused version of Ethereum. Quorum is designed for applications requiring high speed and high throughput processing of private transactions within a permissioned group of known participants.
-
-Quorum is a light fork of [go-ethereum](https://github.com/ethereum/go-ethereum) and is updated in line with go-ethereum releases, with the objective of reducing divergence to the absolute minimum. 
+We have started with Quorum, an enterprise-focused version of Ethereum. Quorum is designed for applications requiring high speed and high throughput processing of private transactions within a permissioned group of known participants. 
 
 The key enhancements over go-ethereum are:
 * **Privacy**
