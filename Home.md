@@ -22,6 +22,4 @@ The key enhancements over go-ethereum are:
 ### You want to collaborate in building the infrastructure
 Being a country-wide blockchain network, Alastria is neither a public-permissionless network nor a private consortium (sometimes just referred to as permissioned network). Alastria shares some of the properties of both types of networks, but it has some requirements of its own.
 
-
-
-
+You can find a more detailed description of the Alastria Platform, its requirements and challenges for the future here: 
