@@ -18,7 +18,10 @@ However, if you want to take advantage of the privacy mechanisms that Quorum pro
 
 The modifications required to the application are minimal, but the implications are wide ranging. To know more about Quorum, please visit their Github site: [https://github.com/jpmorganchase/quorum](https://github.com/jpmorganchase/quorum). 
 
-# Brief description of the network architecture
+# Deploying Smart Contracts in Alastria
+Alastria is a permissioned network, so in general in order to deploy a Smart Contract you have to do it via a node that you (or your organization) have installed and joined to the network. Being permissioned, there are no public nodes with anonymous access like [Infura](https://infura.io/).
+
+Once you have your node connected to the Alastria network, deploying Smart Contracts is basically the same as with Ethereum (with a minor difference if you are deploying a private Smart Contract, as mentioned above).
 
 # How to install a "regular" node
 
