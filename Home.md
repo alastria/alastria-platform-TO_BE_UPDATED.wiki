@@ -19,7 +19,7 @@ The key enhancements over go-ethereum are:
 * **Peer Permissioning**
 * **Higher performance**
 
-Read more >>
+[Read more >>](https://github.com/alastria/alastria-platform/wiki/Alastria-Testnet-for-Dapp-developers)
 
 ### You want to collaborate in building the infrastructure
 Being a country-wide blockchain network, Alastria is neither a public-permissionless network nor a private consortium (sometimes just referred to as permissioned network). Alastria shares some of the properties of both types of networks, but it has some requirements of its own.
