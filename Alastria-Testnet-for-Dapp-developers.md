@@ -14,9 +14,9 @@ Because Alastria is using Quorum, developing Smart Contracts for Alastria can be
 
 However, if you want to take advantage of the privacy mechanisms that Quorum provides over Ethereum, you have to know:
 1. How to deploy a Smart Contract in a way that it is "private", that is, available only to one or more network participants.
-2. How to invoke Transactions in a way that they are "private", that is, executes only by one or more network participants.
+2. How to invoke Transactions in a way that they are "private", that is, executed only by one or more network participants.
 
-The modifications required to the application are minimal, but the implications are wide ranging. You can know more about Quorum at their Github site: [https://github.com/jpmorganchase/quorum](https://github.com/jpmorganchase/quorum). 
+The modifications required to the application are minimal, but the implications are wide ranging. To know more about Quorum, please visit their Github site: [https://github.com/jpmorganchase/quorum](https://github.com/jpmorganchase/quorum). 
 
 # Brief description of the network architecture
 
