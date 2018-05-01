@@ -134,3 +134,41 @@ However, in private consortiums and in order to achieve privacy, among other thi
 For example, in Quorum, private transactions are only executed in the nodes which are privy to the transaction (those specified in the “privateFor” parameter). In addition, the payload of private transactions is only stored in those nodes and is never sent or replicated to any other node in the network, and private transactions can only modify the so-called “private state” which is different in each node and depends on the actual private transactions where each node has participated. Public transactions in Quorum follow exactly the same model as in standard Ethereum.
 
 In contrast to public state, safety of private state data can only be ensured indirectly: even though private transactions are executed in just a reduced number of nodes in the network, the transactions are included in the blocks that are stored in the blockchain in all nodes. The transaction in the block does not include the payload nor the transaction results. A node that did not participate in the private transaction can not verify the transaction by executing it, but all nodes that did participate in the transaction can replay it and given the deterministic nature of the EVM, they can asume that if the initial states were the same
+
+# 5. ALASTRIA: A PUBLIC-PERMISSIONED BLOCKCHAIN NETWORK
+As Figure 1 and Figure 2 describe, Alastria tries to be as public as possible, but without the disadvantages associated with public-permissionless networks.
+
+As mentioned before, Alastria is not a Private Consortium but instead is a Public-Permissioned network compatible with regulation (more on this later). At a very high-level, the characteristics of Alastria are the following:
+* It’s permissioned, so every participant node has to be identified before it can participate in the network
+* No cryptocurrency embedded
+* A more efficient consensus algorithm, enabling higher performance and scalability
+* Transaction finality in one block, enabling legal validity of executed transactions
+* Implements legal identities of all participants
+
+# 6. GENERAL REQUIREMENTS ABOUT THE SOFTWARE
+## 6.1. Based on OpenSource of wide acceptance in the market
+This is in order to minimize as much as possible any dependencies on any specific vendor. In particular:
+1. Alastria will not develop its own blockchain software, but will use a widely used one.
+2. Alastria will not incorporate any proprietary components or force to the members to use any proprietary component.
+3. The software used by Alastria should be built by an Open Source community as wide and as diverse as possible.
+
+## 6.2. The ecosystem of users of the software should be as wide as possible
+This is in order to minimize the risks of using software that will stop being developed in the future. It also makes sure that the innovation rate is high and is also evolving rapidly. In particular:
+1. The ecosystem of developers using the software should be as wide as possible.
+2. The ecosystem of applications using the software should be as wide as possible.
+3. The ecosystem of knowledge about the software should be as wide as possible.
+
+## 6.3. Alastria should be based on general-purpose and multi-industry platforms
+Alastria has to support all the different use cases that can appear in a multi-industry country blockchain network, so Alastria will avoid any software which is specific to one industry or is too specialised. That means that there may be some very specialized use cases that are not supported directly by Alastria, at least at the beginning. The challenge here is to be able to interoperate between different blockchain networks. One possibility being actively investigated is the ability to run in parallel two (or more) blockchain networks with different technology, to be able to support a wider spectrum of use cases.
+
+##6.4. Alastria will allow and facilitate regulatory compliance by the members, in particular:
+(The list is in Spanish because we are currently focusing on the specific problems of Spanish regulation).
+1. Reglamento General de Protección de Datos (RGPD)
+2. Ley de Servicio de Sociedad de la Información y Comercio Electrónico (LSSI)
+3. Reglamento de prevención del blanqueo de capitales y de la financiación del terrorismo
+4. Normas y recomendaciones del Consejo Nacional de Ciberseguridad
+
+The next section introduces a proposed reference architecture for blockchain systems or DLTs in general (in line with the Reference Architecture being developed in the ISO TC-307) and after that we will discuss the detailed requirements and challenges that a networks like Alastria has to solve.
+
+# 7. REFERENCE ARCHITECTURE OF A BLOCKCHAIN
+The reference architecture of blockchain and distributed ledger technology consists of five layers, as well as a cross-layer feature set across the layers. They are depicted in the following diagram, and the next sections describe the layers and each of the individual components.
