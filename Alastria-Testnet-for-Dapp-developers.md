@@ -1,0 +1,27 @@
+# Introduction
+The current Alastria Testnet is using [Quorum](https://github.com/jpmorganchase/quorum), an enterprise-focused version of [Ethereum](https://www.ethereum.org/). Quorum is designed for applications requiring high speed and high throughput processing of private transactions within a permissioned group of known participants.
+
+Quorum is a light fork of [go-ethereum](https://github.com/ethereum/go-ethereum) and is updated in line with go-ethereum releases, with the objective of reducing divergence to the absolute minimum. 
+
+The key enhancements over go-ethereum are:
+* **Privacy** - Quorum supports private transactions and private contracts through public/private state separation and utilising Constellation, a peer-to-peer encrypted message exchange for directed transfer of private data to network participants.
+* **Istanbul BFT** consensus algorithm - with no need for PoW/PoS in a permissioned network, Quorum instead offers multiple consensus mechanisms that are more appropriate for consortium chains. Alastria is currently using Istanbul BFT - a PBFT-inspired consensus algorithm with transaction finality, by AMIS.
+* **Peer Permissioning** - node/peer permissioning, ensuring only known parties can join the network.
+* **Higher performance** - Quorum offers significantly higher performance than public geth
+
+# Developing applications for Alastria
+Because Alastria is using Quorum, developing Smart Contracts for Alastria can be done in much the same way as you would develop Smart Contracts for Ethereum. In general, a Smart Contract developed for Ethereum can be deployed and used in Alastria without modifications, and its functions can be invoked from external programs in exactly the same way via the JSON-RPC API of Geth.
+
+However, if you want to take advantage of the privacy mechanisms that Quorum provides over Ethereum, you have to know:
+1. How to deploy a Smart Contract in a way that it is "private", that is, available only to one or more network participants.
+2. How to invoke Transactions in a way that they are "private", that is, executes only by one or more network participants.
+
+The modifications required to the application are minimal, but the implications are wide ranging. You can know more about Quorum at their Github site: [https://github.com/jpmorganchase/quorum](https://github.com/jpmorganchase/quorum). 
+
+# Brief description of the network architecture
+
+# How to install a "regular" node
+
+# The status of the Testnet
+
+# Resources to know more
