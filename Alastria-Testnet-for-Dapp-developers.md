@@ -21,9 +21,9 @@ The modifications required to the application are minimal, but the implications 
 # Deploying Smart Contracts in Alastria
 Alastria is a permissioned network, so in general in order to deploy a Smart Contract you have to do it via a node that you (or your organization) have installed and joined to the network. Being permissioned, there are no public nodes with anonymous access like [Infura](https://infura.io/).
 
-The nodes that can be used to deploy Smart Contracts are called "regular nodes" to differentiate them from "validator nodes" which are a special type of nodes executing the IBFT consensus algorithm and that can not be used for anything else in Alastria. You can read a description of validator nodes and their role in the network in this Medium article by one of the implementers: [Istanbul BFT (IBFT)](https://medium.com/getamis/istanbul-bft-ibft-c2758b7fe6ff)
+The nodes that can be used to deploy Smart Contracts are called "regular nodes" to differentiate them from "validator nodes" which are a special type of nodes executing the IBFT consensus algorithm and that can not be used for anything else in Alastria. You can read a description of validator nodes and their role in the network in this Medium article by one of the implementers: [Istanbul BFT (IBFT)](https://medium.com/getamis/istanbul-bft-ibft-c2758b7fe6ff).
 
-Once you have your node connected to the Alastria network, deploying Smart Contracts is basically the same as with Ethereum (with a minor difference if you are deploying a private Smart Contract, as mentioned above).
+Once you have your regular node connected to the Alastria network, deploying Smart Contracts is basically the same as with Ethereum (with a minor difference if you are deploying a private Smart Contract, as mentioned above).
 
 # How to install a "regular" node
 The process to install and connect a node to Alastria is very simple, and consists of the following steps, described in more detail in the Github address [https://github.com/alastria/alastria-node](https://github.com/alastria/alastria-node):
