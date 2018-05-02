@@ -38,7 +38,8 @@ But it happens that these properties are not binary all-or-nothing, especially i
 
 As Figure 1 describes, the prevailing public-permissionless blockchain networks currently in production like Bitcoin or Ethereum have the very desirable property of being “Trustless”, but due mainly to the characteristics of the consensus algorithms used to achieve that property, they suffer from very well documented scalability problems. There are a lot of efforts being made to solve or alleviate the scalability problem, but as of today, the problem still exists and permissioned networks will always have several orders of magnitude better performance.
 
-![Trust Continuum](https://github.com/alastria/alastria-platform/blob/master/wikiassets/Trust%20continuum_%20trustless%20vs%20centralized.png)
+![Trust Continuum](https://github.com/alastria/alastria-platform/blob/master/wikiassets/Trust%20continuum_%20trustless%20vs%20centralized%20(1).jpg)
+<p align="center"><b>Fig1. - The Trust Continuum.</b></p>
 
 ## 3.2. The problem of Transaction Costs: High and Volatile
 As we mentioned before, we expect that all practical implementations of blockchains would not compromise on Security.
