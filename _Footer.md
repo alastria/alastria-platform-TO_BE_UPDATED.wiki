@@ -1,0 +1,1 @@
+Copyright All Right Reserved 2017 [Alastria](https://alastria.io)
