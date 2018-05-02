@@ -1,9 +1,9 @@
 # Welcome to the Alastria Platform wiki!
 Alastria is the first multisectorial consortium promoted by organizations and institutions for the establishment of a semi-public Blockchain/DLT infrastructure, supporting services with legal effectiveness in the Spanish scope and according with European regulation.
 
-More information about the consortium can be found in the website: [Alastria](https://alastria.io/index_en.html)
-
 This site describes the technical details of the Alastria Platform, the blockchain infrastructure which is being built collaboratively by the entities associated in Alastria.
+
+If you are not interested in the technical details but would like to know more about the consortium, please go to the website: [Alastria](https://alastria.io/index_en.html)
 
 # Using this wiki
 There may be several reasons why you came here. Choose the one you are most interested in:
