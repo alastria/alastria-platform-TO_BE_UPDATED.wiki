@@ -175,6 +175,7 @@ Alastria has to support all the different use cases that can appear in a multi-i
 
 ## 6.4. Alastria will allow and facilitate regulatory compliance by the members, in particular:
 (The list is in Spanish because we are currently focusing on the specific problems of Spanish regulation).
+
 1. Reglamento General de Protección de Datos (RGPD)
 2. Ley de Servicio de Sociedad de la Información y Comercio Electrónico (LSSI)
 3. Reglamento de prevención del blanqueo de capitales y de la financiación del terrorismo
@@ -193,6 +194,7 @@ The Infrastructure layer provides the operating environment, including networkin
 
 ### 7.1.1. Data Storage
 Physical location to put data for the ledger and other data store requirements. Data Storage function should meet the following requirements:
+
 * can be deployed and used by each node in the peer-to-peer network
 * can be deployed distributed or local
 * can support appropriate data sovereignty, given that network nodes are in general run and managed by different legal entities
@@ -237,12 +239,16 @@ Having dedicated lines would increase throughput, reduce latency and minimize as
 
 ## 7.2. DLT Platform layer
 The DLT Platform layer contains the core functions of the DLT system that can run in a DLT node and which also involves communication between nodes. Key capabilities include:
+
 * Consensus mechanisms which coordinates the data and account records in the ledger between nodes. This consensus mechanism lays the foundation of the DLT system and is probably the function that affects the most to the resulting properties of the the DLT system.
+
 + Communications between DLT nodes and perhaps systems via events and secure protocols.
 Crypto services functions which includes privacy protection, encryption, digital signature and other capabilities to ensure security compliance and tampering resistance of the DLT system.
+
 * Smart contracts running in a secure runtime, that implement the logic running inside the DLT system and updating the ledger data.
 
 The DLT Platform layer connects hardware or network infrastructure provided by the Infrastructure layer, to relevant functional support services in the API layer. In detail, the capabilities supported by the DLT Platform Layer includes:
+
 * Secure runtime
 * Smart contract
 * Ledger
@@ -265,20 +271,29 @@ On the other hand, running Smart Contract code inside a container running at nat
 
 ### 7.2.2. Smart Contract
 A Smart contract is a distributed application running on and distributed with the distributed ledger. It represents more the process of agreeing on an outcome than its legal status. Its outcome may or may not be legally binding.
+
 Smart contracts (also termed chaincode, programmable asset or programmable contract) are instantiated as computer programs that execute in a Secure Runtime within the DLT platform of any node in the DLT system, when a user sends a transaction of a particular type to the DLT system.
 
 ### 7.2.3. Ledger
 A ledger is an information store which keeps a final and definitive record of (business) transactions. A ledger includes data store capabilities. Data Storage function supports writing and query of various types of data, generated during the operation of the DLT system, such as the ledger, transaction information, etc.
+
 The technical implementation of the ledger is often an embedded key-value database, but it can be a  relational database, an external key-value pair database, a file database, and so on. It should support data fragmentation and routing capabilities where database sharding is supported.
+
 Some DLT systems allow the ledger database to be queried externally using the standard tools for that database as they are used in any other type of application.
 
 ### 7.2.4. State Management
 The state management component keeps track of the state of assets which are held on the DLT system, updating that state when new transactions are committed to the ledger.
+
 Normally, the contents of the  state data are not stored in the ledger, but instead the ledger is used to store transactions and pointers to the state data, which is kept separate. The state data is “notarized” in the ledger using hashing technology (usually Merkle Tries).
+
 In the case of Quorum and in order to support privacy, there are two sets of state data: the Public State and the Private State.
+
 Public State is notarized in the ledger and so it is ensured to be globally consistent across all nodes at all times.
+
 However, the Private State may be different across the nodes, depending on which Private Transactions each node has participated on. The assurance of consistency for Private Transactions has to be implicit.
+
 First, the ledger (which is always globally available) stores the hashes of the Private Transactions that have been executed in the corresponding nodes and that have modified the Private State on the nodes which have executed them (each node executes only the transaction to which the node is a party, and not the others).
+
 Thanks to the deterministic property of the transaction execution of the virtual machine, the Private State of each participating node can be implicitly determined to be consistent across the participating nodes, because the modifications to the Private State made by each transaction must have been exactly the same for all nodes executing the transaction.
 
 ### 7.2.5. Transaction System
@@ -286,53 +301,63 @@ The transaction system is the component that manages the addition of transaction
 
 ### 7.2.6. Membership Services
 Membership Services are services that manage the identity, privacy, confidentiality and auditability within the DLT system. Membership services only apply to permissioned DLT systems, like Alastria.
+
 In public-permissionless blockchain networks, everything revolves around accounts, which are the entities that can initiate and receive transactions. Given the decentralized philosophy of the system, it is very natural that the transactions and the ledger only store information about the accounts that participate in the transactions, and not, for example, about the actual node that initiated the transaction. In this sense, all nodes in these networks are equal and are just a technical mechanism to participate in the network, much in the same sense as the routers that handle communications among the participants, whose identity is not relevant to the blockchain upper layers.
+
 However, in Alastria and other permissioned networks, we require the management of the identity of the nodes that are being operated by the participants, and that are used to initiate the transactions.
+
 A proper membership service should account for the management of all relevant resources in the network, and that includes the nodes, which have to be permissioned and monitored for compliance to the policies of the consortium. In Quorum, there is a very basic mechanism of permissioning which may be good enough for Private Consortiums, but it needs enhancement for a Public-Permissioned network like Alastria.
+
 Currently, node permissioning is managed via a file that is stored in each participating node and is reloaded and checked every time a new connection request is received in the P2P communications layer. This mechanism has two main disadvantages:
-Currently, an Alastria participating entity can modify the permissioning file and add the node identities of other entities that are not part of Alastria. Once those non-Alastria entities have their nodes communication directly with the non-compliant node, thanks to the P2P communication protocol of Quorum, they have access to the whole network.
-Eliminating a node from the permissioning list requires modifying the permissioning file and restarting the node. This implies that eliminating a node from the network requires a restart for all nodes in the network. 
- These challenges are formalized as requirements in the following table:
-Ref
-Requirement
-MEMB-001
-We require a node permissioning mechanism which can not be modified arbitrarily by participating entities.
-MEMB-002
-We require an un-permissioning mechanism that is dynamic and that does not require a restart of all the nodes in the network.
+
+1. Currently, an Alastria participating entity can modify the permissioning file and add the node identities of other entities that are not part of Alastria. Once those non-Alastria entities have their nodes communication directly with the non-compliant node, thanks to the P2P communication protocol of Quorum, they have access to the whole network.
+2. Eliminating a node from the permissioning list requires modifying the permissioning file and restarting the node. This implies that eliminating a node from the network requires a restart for all nodes in the network. 
+
+These challenges are formalized as requirements in the following table:
+
+|Ref      | Requirement                                                   |
+|---------|--------------------------------------------------------------|
+|MEMB_001 | We require a node permissioning mechanism which can not be modified arbitrarily by participating entities.                                   |
+|MEMB_002 | We require an un-permissioning mechanism that is dynamic and that does not require a restart of all the nodes in the network.                       |
 
 ### 7.2.7. Consensus Mechanism
 Consensus is a set of rules and procedures that allow the DLT system to maintain and update the distributed ledger and to ensure the trustworthiness of the records in the ledger, that is, their reliability, authenticity and accuracy (this is often referred to as safety). Consensus mechanisms are implementations by which consensus is achieved in DLT systems. There are many alternative consensus mechanisms in use in different DLT systems. Examples of consensus mechanisms include Delegated Proof-of-Stake, Paxos algorithm, Practical Byzantine Fault Tolerance, Proof-of-Authority, Proof-of-Burn, Proof-of-Capacity, Proof-of-ownership, Proof-of-stake, Zero knowledge proof, Proof-of-work.
+
 The current implementation of Quorum in Alastria uses the Istanbul BFT (IBFT) consensus algorithm, and as it is a variant of PBFT its behaviour isf very well documented.
+
 For a Public-Permissioned network like Alastria, IBFT seems much better suited than the current algorithms used (or planned) in public-permissionless networks like PoW or even PoS. The efficiency and transaction throughput that can be achieved are much greater than with those required in public networks. In addition, transaction finality can be deterministic which is a requirement for facilitating legal commercial transactions.
+
 This higher efficiency and throughput in IBFT is achieved by using a reduced set of Validator nodes which are the ones running the consensus algorithm. These nodes are the only ones in the network that decide the blocks in the ledger and which transactions are included and in which order. The rest of the network (Regular nodes), receive the blocks created by the Validator nodes and apply them to the blockchain (of course, after executing and validating the transactions included in the block).
+
 In a Private Consortium, this approach works very well, because it is typically formed by a small number of entities that are very well-known to each other, so the “trustless” requirements are not as high as in public-permissionless networks. In small consortiums, all entities could even run Validator nodes and so the operation of the network is truly decentralized.
+
 For a large Public-Permissioned network like Alastria, there are however some challenges that require novel solutions to them, all revolving around the compromises required to achieve an acceptable throughput but at the same time obtaining a “good enough” level of trust on the system (refer to Figure 2 above).
 
 #### 7.2.7.1. Trust and Validator nodes in IBFT
 The whole network, composed of many entities operating Regular nodes, have to trust that the set of Validator nodes perform their duties as expected. Basically, the entities of Alastria do not necessarily have to trust on each and every of the individual entities running the Validator nodes, but instead they have to trust that the Validator nodes will not collude and collaborate among them to take decisions that will affect adversely to the rest of the nodes (either to individual nodes or to a set of them).
+
 That is, there may be some validator nodes that are not fully trusted by a given entity of Alastria, but if those are less than ⅓ of the total number of Validator nodes, then the whole set can be trusted to perform their duties.
+
 From the point of view of decentralization, this situation is much better than having to rely on a single centralized entity, but nonetheless is less “trustless” than a public-permissionless network. This makes the process of selection of Validator nodes not just a technical one, but a very critical one for the proper functioning of the network and being able to reach the right level of “trustless”.
 
 #### 7.2.7.2. Selection of Validator nodes
 For the above reasons, the process of selection of Validator nodes should be decentralized and avoid concentration of power in any single entity or on a reduced group of entities. For example, the set of Validator nodes should reflect diversity across industry sectors and geographies.
-Ref
-Requirement
-CONS-001
-What is the policy for determining the entities that operate Validator nodes in Alastria. The technical and operational requirements are not enough, and Alastria needs an additional “political” policy. For example, it would not be desirable that all validator nodes are banks, as this could undermine the trust of the rest of the nodes in the true decentralized properties of the network. That is, diversity has to be maximized and the probability of collusion minimized, while complying with the technical and operational requirements. Additionally, if for example the optimum number of validator nodes is 20 and we have more than 20 entities willing to be a validator node, what is the policy for selecting just 20? As another example, if a better suited validator node (for “political” reasons) asks at some time to become a validator, do we replace an existing one? What is the policy for doing the selection?
-CONS-002
-What are the technical requirements (sizing for CPU, memory, disk) for the Validator nodes. In general, the fastest the machine, the faster the consensus algorithm can run and greater the throughput of the network. However, a very big throughput on the validator set may require bigger machines in the Regular nodes, to keep up with the network. In other words, it could happen that a given regulator node can not execute transactions and commit blocks at the speed at which the validator set generates blocks.
-CONS-003
-What are the operational requirements for validator nodes? In other words, what are the SLA requirements that entities operating validator nodes have to comply with? This should include procedures and policies to execute when a validator node is detected not working too many times (expulsion and reincorporation to the validator set, off-chain notification and escalation processes, etc).
+
+| Ref   | Requirement     |
+|---------|-------------------------------------------------------------------|
+|CONS_001 | What is the policy for determining the entities that operate Validator nodes in Alastria. The technical and operational requirements are not enough, and Alastria needs an additional “political” policy. For example, it would not be desirable that all validator nodes are banks, as this could undermine the trust of the rest of the nodes in the true decentralized properties of the network. That is, diversity has to be maximized and the probability of collusion minimized, while complying with the technical and operational requirements. Additionally, if for example the optimum number of validator nodes is 20 and we have more than 20 entities willing to be a validator node, what is the policy for selecting just 20? As another example, if a better suited validator node (for “political” reasons) asks at some time to become a validator, do we replace an existing one? What is the policy for doing the selection?                     |
+|CONS_002 | What are the technical requirements (sizing for CPU, memory, disk) for the Validator nodes. In general, the fastest the machine, the faster the consensus algorithm can run and greater the throughput of the network. However, a very big throughput on the validator set may require bigger machines in the Regular nodes, to keep up with the network. In other words, it could happen that a given regulator node can not execute transactions and commit blocks at the speed at which the validator set generates blocks. |
+|CONS_003 | What are the operational requirements for validator nodes? In other words, what are the SLA requirements that entities operating validator nodes have to comply with? This should include procedures and policies to execute when a validator node is detected not working too many times (expulsion and reincorporation to the validator set, off-chain notification and escalation processes, etc).                       |
 
 #### 7.2.7.3. Number of Validator nodes
 
-Ref
-Requirement
-VALID-001
-What is the right number of Validator nodes that Alastria should use? For example, the minimum number for having some BFT protection is 4, and this maximizes performance, but provides the minimum level of safety and decentralization.
+| Ref     | Requirement                                                       |
+|---------|-------------------------------------------------------------------|
+|VALID_001 | What is the right number of Validator nodes that Alastria should use? For example, the minimum number for having some BFT protection is 4, and this maximizes performance, but provides the minimum level of safety and decentralization.   |
 
 ### 7.2.8. Event Distribution
 The event distribution component handles the distribution of events generated within the DLT platform. An example is an event generated by the execution of a smart contract, which might be used by a user application to signal the completion of a transaction to the end user.
+
 ### 7.2.9. Crypto Services
 The Cryptographic Services component provides the DLT system with access to the necessary cryptographic algorithms, either directly or by providing an interface to hardware or software that implements the algorithms. Hash functions and digital signatures are examples of algorithms that are commonly used in DLT systems. Hash functions are often used to protect the ledger from modifications. Any change to information in the ledger will result in a computed hash that is different from the hash that was previously computed and stored for the ledger. A new hash is computed each time a transaction is added to the ledger. Digital signatures ensure that the receiver receives the transactions without intermediate parties modifying or forging the contents of transactions, while also ensuring that the transactions originated from senders (signed with private keys) and not imposters.
 
@@ -340,7 +365,6 @@ The Cryptographic Services component provides the DLT system with access to the 
 The secure inter-node communication component handles communication between nodes over the network, enabling the operation of the distributed ledger. The inter-node protocol, also called the backbone protocol runs via this component.
 
 ## 7.3. API layer
-
 The API layer contains functions that provide reliable and efficient access to the DLT system for applications, users and non-DLT systems, by calling functional components in the DLT Platform layer, and provides unified access and node management. The API layer can enable increased performance by facilitating efficient cache, reliable storage, load balancing, and provide users with reliable and efficient access capabilities. We can distinguish three different types of APIs.
 
 ### 7.3.1. External Interfaces
@@ -353,7 +377,6 @@ Application programming interface that provides access to domain specific functi
 Application programming interface that provides access to administrator and operator functions.
 
 ## 7.4. User layer
-
 User layer contains functions to enable DLT customers to interact with DLT functions, DLT operators, and administrative functions. User layer can also communicate to other layers to provide support for DLT cross-layer functions.
 
 ### 7.4.1. User Applications
@@ -363,7 +386,6 @@ User Applications are applications which run separately from the DLT systems tha
 Administration Applications are applications which run separately from the DLT systems that acts as a client to the DLT system, used by administrators supporting capabilities to maintain and/or update applications and systems.
 
 ## 7.5. Non-DLT Systems Layer
-
 The non-DLT systems layer contains systems outside the DLT system that a DLT system communicates with in order to accomplish its business goals. This includes:
 
 ### 7.5.1. DLT Oracles
@@ -381,35 +403,40 @@ The cross-layer functions support the components across all the functional layer
 ### 7.6.1. Development
 Development functional components support the activities of DLT system developer, including application and system implementation development, build management and test management.
 
-#### 7.6.1.1. Ide
+#### 7.6.1.1. IDE (Integrated Development Environment)
 IDE functional components provide tools for the development of smart contracts, DLT and related applications, including development of support modules. IDE functional components support the use of capabilities provided by DLT operator, including access via APIs, node management and event distribution capabilities. IDEs enable use of functions in the API of the DLT platform layer, as well as the infrastructure layer. The IDE component supports the generation of configuration-related configuration metadata for the development of the smart contract; supports the preparation or generation of smart contracts configuration scripts and components used by the operators and nodes operating systems.
 
 #### 7.6.1.2. Build Management
 Build management functional components are used to build publishable software packages. The package can be submitted to DLT node owner or operator and deployed in production environment. It contains both the software for smart contract implementation and the configuration metadata and configuration scripts. Build management features include:
-support for automated building software packages function
-provide automated compilation function
-provide an error message when an error occurs during the build process o implement audit during build process
-build system that provides multi-language support
+
+* support for automated building software packages function
+* provide automated compilation function
+* provide an error message when an error occurs during the build process
+* implement audit during build process
+* build system that provides multi-language support
 
 #### 7.6.1.3. Test Management
 Test management functional components support testing of all functions of DLT systems. The components should generate test reports and provide them with system implementation software to the node owner or operator. In general, test is performed in a special independent test environment, which should be a simulation of production environment. Without affecting production, test work can also be carried out in a production environment. A test environment should be provided by DLT operator or partner.
+
 Test management functional components should include at least the following functions:
-test management components should support the management of test plans, test reports, test cases and so on
-support automatic generation of test reports
-when test is conducted under the integration of test environment and production environment
-production environment should not be affected
-support testing process automation
-provide test case library, test database management functions
+
+* test management components should support the management of test plans, test reports, test cases and so on
+* support automatic generation of test reports
+* when test is conducted under the integration of test environment and production environment
+* production environment should not be affected
+* support testing process automation
+* provide test case library, test database management functions
 
 ### 7.6.2. Management and Operations
 Management and Operations functional components include a set of operational-related management functions, which are used to manage and control DLT capabilities provided to user. Management and Operations functional components include:
-service directory
-incident management
-delivery management
-node management
-ledger management
-monitoring
-update and version management
+
+* service directory
+* incident management
+* delivery management
+* node management
+* ledger management
+* monitoring
+* update and version management
 
 #### 7.6.2.1. Service directory
 Service directory function provides a list of all DLT capabilities, smart contracts, services and/or APIs of a particular DLT system, operator, or node. The list includes / refers to technical information about deployment, provision and operation of DLT smart contract, service or API.
@@ -431,33 +458,37 @@ DLT System Management function provides management of DLT systems especially for
 
 #### 7.6.2.7. Monitoring
 Monitoring functions include monitoring, analytics, and automation tools that are used to respond to some changes in the platform and environment. This could include responding to changes in the required system capacity and error analytics.
+
 Alastria has implemented a first version of a distributed monitoring tool that reports on different parameters of each node of the network. For example, the monitoring tool checks for compliance to the permissioning policies of all nodes in the network.
-Ref
-Requirement
-MONIT-001
-Validate (or otherwise suggest another option) that the current network monitoring tool implemented in Alastria can be used for the short term and suggest improvements to make it better.
+
+| Ref      | Requirement                                              |
+|----------|----------------------------------------------------------|
+|MONIT_001 | Validate (or otherwise suggest another option) that the current network monitoring tool implemented in Alastria can be used for the short term and suggest improvements to make it better.                                       |
 
 #### 7.6.2.8. Update and Version Management
 Update and version management functions include management of code bases and implementation artifacts for the nodes and DLT systems
 
 ### 7.6.3. Security capabilities
 The function of security layer is mainly to provide security attributes such as authentication, authorization, confidentiality, integrity and accessibility for all the functional layers of the DLT RA and the protocols between nodes. These security features are widely used in user and node identity authentication, transaction protocol design, chained data organization, communication channel encryption, and application data access control. The Security layer includes the following functions:
-authentication and identity management
-security policy management
-access management
-PII protection
+
+* authentication and identity management
+* security policy management
+* access management
+* PII protection
 
 #### 7.6.3.1. Authentication and Identity Management
 The authentication and identity management functions provide user’s identity verification process to determine whether the user has access and usage rights to a resource, thereby enabling the DLT system access control policy to be performed reliably and efficiently. The authentication and identity management functional components include the following features:
-support the establishment of identity management strategy, determine whether certification is based on user-known information, user-owned information or user's unique physical characteristics
-support the use of specific identity authentication methods to support identity management policies
-support the establishment of user identity management mechanisms based on identity authentication
+
+* support the establishment of identity management strategy, determine whether certification is based on user-known information, user-owned information or user's unique physical characteristics
+* support the use of specific identity authentication methods to support identity management policies
+* support the establishment of user identity management mechanisms based on identity authentication
 
 #### 7.6.3.2. Security Policy Management
 The security policy management functions provide permission for users to access to or use a resource, and develop a set of rules that must be followed by all security-related activities in a secure area. Security policy management functional components include
-function to authorize users to access and use resource
-function to set authorization and security rules
-functions that authorization and security rules are controlled by security authority
+
+* function to authorize users to access and use resource
+* function to set authorization and security rules
+* functions that authorization and security rules are controlled by security authority
 
 #### 7.6.3.3. Access Management
 The access management component is used to provide control over access to specific capabilities of the DLT system. This can include access controls applied to the various interfaces in the API layer.
@@ -467,26 +498,29 @@ The PII protection component provides capabilities to assist the provision of ap
 
 ### 7.6.4. Governance and Compliance
 Governance and Compliance functional components enable the DLT system to conform to governed and auditable characteristics based on governance and compliance requirements of DLT node owners and operators. Governance can help prevent DLT networks from being outside of laws, regulations and industry rules (like becoming the carrier of money laundering, illegal financing or criminal transactions). They include the following functions:
-supervisory support
-audit support
-governance control
-policy management
+
+* supervisory support
+* audit support
+* governance control
+* policy management
 
 #### 7.6.4.1. Supervisory Support
 Supervisory support function is mainly used to meet the requirements of supervisory bodies for environment, system, availability, disaster recovery, system operation and maintenance, and compliance of supported functions in DLT system. Due to differences between industry supervisors and supervisory methods, the depth and breadth of functions involved are different. Specific needs include:
-should have a sound and complete supervisory governance system. Through pre-admission control, in-process authority control, ex post facto and other technical means to achieve supervisory objectives, ensure that records cannot be tampered with, be traceable and auditable.
-let supervisory bodies join the DLT network as one of the nodes for immediate supervision. The supervisory node can monitor and audit data integrity, validity and process compliance in real time, intervene in transaction, and stop illegal business. In the case of Quorum, there should be a process for the supervisory entities to get the data of private transactions.
-data and evidence related to supervision and intervention activities should be recorded and maintained
-set clear supervisory governance rules. Support rules that are supervised and managed by people and cannot be automatically implemented by technology
-support rules for the organization or management personnel to conduct supervisory governance in accordance with laws, administrative regulations, departmental rules and regulations, encourage full use of smart contracts and other technologies to effectively support intelligent supervisory operation, and provide supervisory rules for automated implementation
-save data and evidence relating to systems, resources and performance. These data and evidence include records and logs of all participants' activities and operating environmental conditions, which need to be collected and maintained in a safe manner
+
+* should have a sound and complete supervisory governance system. Through pre-admission control, in-process authority control, ex post facto and other technical means to achieve supervisory objectives, ensure that records cannot be tampered with, be traceable and auditable.
+* let supervisory bodies join the DLT network as one of the nodes for immediate supervision. The supervisory node can monitor and audit data integrity, validity and process compliance in real time, intervene in transaction, and stop illegal business. In the case of Quorum, there should be a process for the supervisory entities to get the data of private transactions.
+* data and evidence related to supervision and intervention activities should be recorded and maintained
+* set clear supervisory governance rules. Support rules that are supervised and managed by people and cannot be automatically implemented by technology
+* support rules for the organization or management personnel to conduct supervisory governance in accordance with laws, administrative regulations, departmental rules and regulations, encourage full use of smart contracts and other technologies to effectively support intelligent supervisory operation, and provide supervisory rules for automated implementation
+* save data and evidence relating to systems, resources and performance. These data and evidence include records and logs of all participants' activities and operating environmental conditions, which need to be collected and maintained in a safe manner
 
 #### 7.6.4.2. Audit Support
 Audit support function is mainly used to achieve audit internal control, responsibility identification, event traceability and other requirements of DLT system, which needs effective technical means together with business sector standards for accurate audit management. Specific requirements include:
-enable conducting pre-audit, concurrent audit and post audit on DLT activities, establish audit indicators such as violation of discipline audit, internal control system audit, performance audit and other contents
-enable DLT auditors join the DLT network as one of the nodes for real-time audit, or allow the DLT auditor to access to data and evidence in DLT networks on demand or on a regular basis as a third-party outside the DLT network. Encourage non-tampering and traceable characteristics based on DLT technology, make real-time verification on records of audited object and use as audit evidence
-enable docking and interactions between DLT networks and other related systems, improve audit efficiency and reliability of audit results
-enable data and evidence related to audit activities. The data and evidence include but are not limited to records and logs of activities and operating environment conditions of all participants in DLT, audit view record of the auditor, audit processes and results information, and avoid leakage of audit information
+
+* enable conducting pre-audit, concurrent audit and post audit on DLT activities, establish audit indicators such as violation of discipline audit, internal control system audit, performance audit and other contents
+* enable DLT auditors join the DLT network as one of the nodes for real-time audit, or allow the DLT auditor to access to data and evidence in DLT networks on demand or on a regular basis as a third-party outside the DLT network. Encourage non-tampering and traceable characteristics based on DLT technology, make real-time verification on records of audited object and use as audit evidence
+* enable docking and interactions between DLT networks and other related systems, improve audit efficiency and reliability of audit results
+* enable data and evidence related to audit activities. The data and evidence include but are not limited to records and logs of activities and operating environment conditions of all participants in DLT, audit view record of the auditor, audit processes and results information, and avoid leakage of audit information
 
 #### 7.6.4.3. Governance Controls
 Controls communications of policies and notifications of policy violations and escalation processes for exceptions and grievances.
