@@ -1,1 +1,0 @@
-<img src="https://github.com/alastria/alastria-platform/blob/master/wikiassets/Alastria%20logo1.png" width="48">
