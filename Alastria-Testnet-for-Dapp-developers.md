@@ -39,4 +39,23 @@ There is already an initial version of the Alastria Testnet composed of around 2
 
 Some information about the nodes in Alastria is public, and for the curious readers, you can see the information about the regular nodes that have requested inclusion in the Alastria Testnet here: [Alastria Regular Nodes](https://github.com/alastria/alastria-node/blob/develop/DIRECTORY_REGULAR.md).
 
-The network can be "visualized" in real time via a dedicated instance of the standard [Network Status Monitor](https://github.com/ethereum/wiki/wiki/Network-Status) running at [http://52.56.86.239:3000/](http://52.56.86.239:3000/).
+The network can be "visualized" in real time via a dedicated instance of the standard [Network Status Monitor](https://github.com/ethereum/wiki/wiki/Network-Status) running at <http://52.56.86.239:3000/>.
+
+# Collaboration tools
+* **Mail:** platform@alastria.io
+* **How to install an Alastria node:** <https://github.com/alastria/alastria-node>
+* **Forum for technical discussions:** <https://alastriaplatform.invisionzone.com/>
+* **Alastria consortium web site:** <https://www.alastria.io>
+* **EthNetStats for Alastria Testnet:** <http://52.56.86.239:3000/>
+* **Block explorer Alastria Testnet:** <http://alastria-docker.westus2.cloudapp.azure.com:5000/blocks/latest/1>
+
+# Some links to useful information
+* **Ethereum:** https://www.ethereum.org/
+* **Ethereum wiki:** https://github.com/ethereum/wiki/wiki
+* **geth wiki:** https://github.com/ethereum/go-ethereum/wiki
+* **Solidity:** http://solidity.readthedocs.io/en/develop/
+* **Quorum:** https://github.com/jpmorganchase/quorum
+* **Nodos plataforma Alastria:** https://github.com/alastria/alastria-node
+* **Istanbul BFT:** https://github.com/ethereum/EIPs/issues/650
+* **Zero Knowledge Proofs:** https://github.com/jpmorganchase/quorum/wiki/ZSL
+* **Raft:** https://raft.github.io
