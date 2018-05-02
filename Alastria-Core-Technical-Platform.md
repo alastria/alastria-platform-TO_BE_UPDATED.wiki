@@ -38,13 +38,17 @@ But it happens that these properties are not binary all-or-nothing, especially i
 
 As Figure 1 describes, the prevailing public-permissionless blockchain networks currently in production like Bitcoin or Ethereum have the very desirable property of being “Trustless”, but due mainly to the characteristics of the consensus algorithms used to achieve that property, they suffer from very well documented scalability problems. There are a lot of efforts being made to solve or alleviate the scalability problem, but as of today, the problem still exists and permissioned networks will always have several orders of magnitude better performance.
 
+***
+
 ![Trust Continuum](https://github.com/alastria/alastria-platform/blob/master/wikiassets/Trust%20continuum_%20trustless%20vs%20centralized%20(1).jpg)
 <p align="center"><b>Fig1. - The Trust Continuum.</b></p>
+
+***
 
 ## 3.2. The problem of Transaction Costs: High and Volatile
 As we mentioned before, we expect that all practical implementations of blockchains would not compromise on Security.
 
-In such a highly adversarial environment as a public anonymous fully decentralized network, there should be crypto-economic incentives for the miner nodes to perform their duties and ensure the security of the network. As Vitalik Buterin says:
+In such a highly adversarial environment as a public anonymous fully decentralized network, there should be crypto-economic incentives for the miner nodes to perform their duties and ensure the security of the network. As Vitalik Buterin says in ["On Inflation, Transaction Fees and Cryptocurrency Monetary Policy"](https://blog.ethereum.org/2016/07/27/inflation-transaction-fees-cryptocurrency-monetary-policy/):
 > The primary expense that must be paid by a blockchain is that of security. The blockchain must pay miners or validators to economically participate in its consensus protocol, whether proof of work or proof of stake, and this inevitably incurs some cost. There are two ways to pay for this cost: inflation and transaction fees. Currently, Bitcoin and Ethereum, the two leading proof-of-work blockchains, both use high levels of inflation to pay for security.
 
 As described in Figure 1, those crypto-economic incentives for the miner nodes cause that the transaction costs for users of the network are very high and very volatile. While this is not a problem for some uses cases (specially ones requiring very low transaction volumes), high and unpredictable transaction costs constitute a critical limitation for a network like Alastria where we expect the provision of basic services and a very high number of transactions, many of them with low added-value for the originator but still required for the implementation of the commercial transactions.
@@ -139,6 +143,11 @@ For example, in Quorum, private transactions are only executed in the nodes whic
 In contrast to public state, safety of private state data can only be ensured indirectly: even though private transactions are executed in just a reduced number of nodes in the network, the transactions are included in the blocks that are stored in the blockchain in all nodes. The transaction in the block does not include the payload nor the transaction results. A node that did not participate in the private transaction can not verify the transaction by executing it, but all nodes that did participate in the transaction can replay it and given the deterministic nature of the EVM, they can asume that if the initial states were the same
 
 # 5. ALASTRIA: A PUBLIC-PERMISSIONED BLOCKCHAIN NETWORK
+![Alastria in the Trust Continuum](https://github.com/alastria/alastria-platform/blob/master/wikiassets/Alastria%20in%20the%20Trust%20Continuum.jpg)
+<p align="center"><b>Fig2. - Alastria in the Trust Continuum.</b></p>
+
+***
+
 As Figure 1 and Figure 2 describe, Alastria tries to be as public as possible, but without the disadvantages associated with public-permissionless networks.
 
 As mentioned before, Alastria is not a Private Consortium but instead is a Public-Permissioned network compatible with regulation (more on this later). At a very high-level, the characteristics of Alastria are the following:
