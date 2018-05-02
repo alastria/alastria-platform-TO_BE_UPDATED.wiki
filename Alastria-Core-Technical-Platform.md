@@ -400,6 +400,9 @@ Off-Ledger data is any data store outside the DLT system that can hold data that
 ## 7.6. Cross-layer functions
 The cross-layer functions support the components across all the functional layers. For example, security is needed for user layer, API layer and DLT Platform layer, therefore security is a cross-layer functional component. Cross layer functions can support other cross layer functions as well. The functions are grouped into Development, Operations & Management, Security, and Governance & Compliance categories. The cross-layer functions are depicted in the following figure and are described in more detail in the following sections.
 
+![Reference architecture of a DLT](assets/Reference%20architecture%20of%20a%20DLT%20-%20cross%20layer.jpg)
+<p align="center"><b>Fig4. - Cross layer functions in a blockchain.</b></p>
+
 ### 7.6.1. Development
 Development functional components support the activities of DLT system developer, including application and system implementation development, build management and test management.
 
