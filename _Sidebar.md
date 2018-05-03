@@ -1,8 +1,11 @@
 ### [Home](https://github.com/alastria/alastria-platform/wiki)
 ### [Alastria Testnet for Dapp developers](https://github.com/alastria/alastria-platform/wiki/Alastria-Testnet-for-Dapp-developers)
-* Introduction
-* Developing applications for Alastria
-* Deploying Smart Contracts in Alastria
+* [Introduction](https://github.com/alastria/alastria-platform/wiki/Alastria-Testnet-for-Dapp-developers#introduction)
+* [Developing applications for Alastria](https://github.com/alastria/alastria-platform/wiki/Alastria-Testnet-for-Dapp-developers#developing-applications-for-alastria)
+* [Deploying Smart Contracts in Alastria](https://github.com/alastria/alastria-platform/wiki/Alastria-Testnet-for-Dapp-developers#deploying-smart-contracts-in-alastria)
 * [How to install a “regular” node](https://github.com/alastria/alastria-platform/wiki/Alastria-Testnet-for-Dapp-developers#how-to-install-a-regular-node)
+* [The status of the Testnet](https://github.com/alastria/alastria-platform/wiki/Alastria-Testnet-for-Dapp-developers#the-status-of-the-testnet)
+* [Collaboration tools](https://github.com/alastria/alastria-platform/wiki/Alastria-Testnet-for-Dapp-developers#collaboration-tools)
+* [Some links to useful information](https://github.com/alastria/alastria-platform/wiki/Alastria-Testnet-for-Dapp-developers#some-links-to-useful-information)
 
 ### [Alastria Core Technical Platform](https://github.com/alastria/alastria-platform/wiki/Alastria-Core-Technical-Platform)
