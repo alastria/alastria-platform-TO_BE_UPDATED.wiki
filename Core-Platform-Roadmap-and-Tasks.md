@@ -1,6 +1,6 @@
-These are the tasks that are planned. The release strategy is "Timed Releases", and there is much more detail on the tasks for the immediately upcoming release than for the following ones. The current release is Release 0, which provides an initial Testnet enough for developing and testing Ethereum-compatible Dapps.
+These are the tasks that are currently planned in the Alastria Core Platform. The release strategy is ["Time-based Releases"](https://wiki.documentfoundation.org/ReleasePlan), and there is much more detail on the tasks for the immediately upcoming release than for the following ones. The current release is Release 0, which provides an initial Testnet enough for developing and testing Ethereum-compatible Dapps.
 
-# 1. Release 1
+# 1. Release 1 (June 2018)
 
 ## 1.1. Network Architecture
 
