@@ -1,129 +1,159 @@
 These are the tasks that are planned. The release strategy is "Timed Releases", and there is much more detail on the tasks for the immediately upcoming release than for the following ones. The current release is Release 0, which provides an initial Testnet enough for developing and testing Ethereum-compatible Dapps.
 
-# Release 1 (June 2018)
+# 1. Release 1
 
-## Network Architecture
+## 1.1. Network Architecture
 
-* Overall network architecture
-* Throughput analysis
-	* With different validator set sizes
-	* With different block sizes
-	* With different size of validator machines
-* Regular node technical requirements
-	* Compute
-		* CPU and memory requirements
-	* Storage
-		* Storage requirements
-		* Checkpointing mechanism
-	* Network
-		* Network requirements
-		* Ports and firewall considerations
-* Validator node technical requirements
+### 1.1.1. Overall network architecture
 
-	What are the technical requirements (sizing for CPU, memory, disk) for the Validator nodes. In general, the fastest the machine, the faster the consensus algorithm can run and greater the throughput of the network. However, a very big throughput on the validator set may require bigger machines in the Regular nodes, to keep up with the network. In other words, it could happen that a given regulator node can not execute transactions and commit blocks at the speed at which the validator set generates blocks.
-	* Compute
-		* CPU and memory requirements
-	* Storage
-		* Storage requirements
-	* Network
-		* Physical structure of validator network
+### 1.1.2. Throughput analysis
 
-			What is the physical architecture of the communications network among validator nodes and what are the minimum requirements for speed, latency and reliability of the communication links among the Validator nodes? How does it affect the consensus algorithm, specifically to the ability of configuring low block making times?
-		* Network requirements
-		* Ports and firewall considerations
-* Number of Validator nodes
+* With different validator set sizes
+* With different block sizes
+* With different size of validator machines
 
-	What is the right number of Validator nodes that Alastria should use? For example, the minimum number for having some BFT protection is 4, and this maximizes performance, but provides the minimum level of safety and decentralization.
+### 1.1.3. Regular node technical requirements
 
-## Installation and Configuration
+* Compute
+	* CPU and memory requirements
+* Storage
+	* Storage requirements
+	* Checkpointing mechanism
+* Network
+	* Network requirements
+	* Ports and firewall considerations
 
-* Documentation on Github
-* Regular node
-	* Node installation
-	* Request inclusion
-	* Verification that node works with network
-		* At node level
-		* At global network level
-* Validator node
-	* Node installation
-	* Request inclusion in Validator set
-	* Verification that node works in network
-		* At node level
-		* At global network level
+### 1.1.4. Validator node technical requirements
 
-## Network Monitoring
+What are the technical requirements (sizing for CPU, memory, disk) for the Validator nodes. In general, the fastest the machine, the faster the consensus algorithm can run and greater the throughput of the network. However, a very big throughput on the validator set may require bigger machines in the Regular nodes, to keep up with the network. In other words, it could happen that a given regulator node can not execute transactions and commit blocks at the speed at which the validator set generates blocks.
 
-* Approach to network monitoring
-	* Cyber-security considerations
-	* Performance considerations
-	* Requirements on each node
-* Whole network
-	* Dashboard
-	* Detect violations of permissioning policy
-	* Check network health
-* Validator set
-	* Check validator set health
-	* Check throughput
-	* Detect validator node malfunctioning
-* Node
-	* Geth
-		* Get logs and metrics
-		* Get TxPool status
-	* Machine
-		* Get versions of SW components of node
-		* Get metrics (CPU, disk, network)
-		* Update configuration files from repository
-* Self-update Monitor
+* Compute
+	* CPU and memory requirements
+* Storage
+	* Storage requirements
+* Network
+	* Physical structure of validator network
 
-## Decentralised Network Administration (DNA)
+		What is the physical architecture of the communications network among validator nodes and what are the minimum requirements for speed, latency and reliability of the communication links among the Validator nodes? How does it affect the consensus algorithm, specifically to the ability of configuring low block making times?
+	* Network requirements
+	* Ports and firewall considerations
 
-* Approach to network administration
-	* Cyber-security considerations
-	* Performance considerations
-	* Requirements on each node
-* Whole network
-	* Coordinate SW upgrade
-	* Coordinate inclusion of a new Regular node
-	* Coordinate exclusion of a Regular node
-* Validator set
-	* Add new node to validator set
-	* Remove a node from validator set
-* Regular Node
-	* Restart Geth
-	* Restart whole node
-* Validator node
-	* Start/Stop/Update everything
+### 1.1.5. Number of Validator nodes
 
-## Validator SLA compliance
+What is the right number of Validator nodes that Alastria should use? For example, the minimum number for having some BFT protection is 4, and this maximizes performance, but provides the minimum level of safety and decentralization.
 
-* Detection and notification of SLA violations
-* Excluding a failing Validator node
-* Re-inclusion of Validator node
+## 1.2. Installation and Configuration
 
-## Global incident management
+### 1.2.1. Documentation on Github
 
-# Release 2
+### 1.2.2. Regular node
 
-## Improve Permissioning mechanism
+* Node installation
+* Request inclusion
+* Verification that node works with network
+	* At node level
+	* At global network level
+
+### 1.2.3. Validator node
+
+* Node installation
+* Request inclusion in Validator set
+* Verification that node works in network
+	* At node level
+	* At global network level
+
+## 1.3. Network Monitoring
+
+### 1.3.1. Approach to network monitoring
+
+* Cyber-security considerations
+* Performance considerations
+* Requirements on each node
+
+### 1.3.2. Whole network
+
+* Dashboard
+* Detect violations of permissioning policy
+* Check network health
+
+### 1.3.3. Validator set
+
+* Check validator set health
+* Check throughput
+* Detect validator node malfunctioning
+
+### 1.3.4. Node
+
+* Geth
+	* Get logs and metrics
+	* Get TxPool status
+* Machine
+	* Get versions of SW components of node
+	* Get metrics (CPU, disk, network)
+	* Update configuration files from repository
+
+### 1.3.5. Self-update Monitor
+
+## 1.4. Decentralized Network Administration (DNA)
+
+### 1.4.1. Approach to network administration
+
+* Cyber-security considerations
+* Performance considerations
+* Requirements on each node
+
+### 1.4.2. Whole network
+
+* Coordinate SW upgrade
+* Coordinate inclusion of a new Regular node
+* Coordinate exclusion of a Regular node
+
+### 1.4.3. Validator set
+
+* Add new node to validator set
+* Remove a node from validator set
+
+### 1.4.4. Regular Node
+
+* Restart Geth
+* Restart whole node
+
+### 1.4.5. Validator node
+
+* Start/Stop/Update everything
+
+## 1.5. Validator SLA compliance
+
+### 1.5.1. Detection and notification of SLA violations
+
+### 1.5.2. Excluding a failing Validator node
+
+### 1.5.3. Re-inclusion of Validator node
+
+## 1.6. Global incident management
+
+# 2. Release 2
+
+## 2.1. Improve Permissioning mechanism
 
 We require a node permissioning mechanism which can not be modified arbitrarily by participating entities
 
-## Improve Un-permissioning mechanism
+## 2.2. Improve Un-permissioning mechanism
 
 We require an un-permissioning mechanism that is dynamic and that does not require a restart of all the nodes in the network.
 
-## Implement Validator Pool mechanism
+## 2.3. Implement Validator Pool mechanism
 
 Implement a Validator Pool bigger than the current Validator set running the IBFT consensus protocol. Periodically exclude a node from the current Validator set, and include a node taken from the Validator Pool. Initially the algorithm will be round-robbin.
 
-## Naming Service
+## 2.4. Naming Service
 
-# Policies
+# 3. Policies
 
-## Selection policy of Validator nodes
+## 3.1. Selection policy of Validator nodes
 
 What is the policy for determining the entities that operate Validator nodes in Alastria. The technical and operational requirements are not enough, and Alastria needs an additional â€œpoliticalâ€ policy. For example, it would not be desirable that all validator nodes are banks, as this could undermine the trust of the rest of the nodes in the true decentralized properties of the network. That is, diversity has to be maximized and the probability of collusion minimized, while complying with the technical and operational requirements. Additionally, if for example the optimum number of validator nodes is 20 and we have more than 20 entities willing to be a validator node, what is the policy for selecting just 20? As another example, if a better suited validator node (for â€œpoliticalâ€ reasons) asks at some time to become a validator, do we replace an existing one? What is the policy for doing the selection?
 
-## Operating policy for a Validator node
+## 3.2. Operating policy for a Validator node
 
-## Operating policy for a Regular node
+## 3.3. Operating policy for a Regular node
