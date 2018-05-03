@@ -14,7 +14,7 @@
 * [Some links to useful information](https://github.com/alastria/alastria-platform/wiki/Alastria-Testnet-for-Dapp-developers#some-links-to-useful-information)
 
 ### [Alastria Core Technical Platform](https://github.com/alastria/alastria-platform/wiki/Alastria-Core-Technical-Platform)
-* [Objective])https://github.com/alastria/alastria-platform/wiki/Alastria-Core-Technical-Platform#1-objective)
+* [Objective](https://github.com/alastria/alastria-platform/wiki/Alastria-Core-Technical-Platform#1-objective)
 * [Introduction](https://github.com/alastria/alastria-platform/wiki/Alastria-Core-Technical-Platform#2-introduction)
 * [Public-Permissionless blockchain networks](https://github.com/alastria/alastria-platform/wiki/Alastria-Core-Technical-Platform#3-the-public-permissionless-blockchain-networks)
 * [Private Consortium blockchain networks](https://github.com/alastria/alastria-platform/wiki/Alastria-Core-Technical-Platform#4-the-private-consortium-blockchain-networks)
