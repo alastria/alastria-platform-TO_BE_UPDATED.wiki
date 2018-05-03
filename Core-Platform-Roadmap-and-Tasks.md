@@ -5,14 +5,19 @@ These are the tasks that are currently planned in the Alastria Core Platform. Th
 ## 1.1. Network Architecture
 
 ### 1.1.1. Overall network architecture
+Describe the Alastria network architecture, based on a reduced set of Validator nodes and and extended set of Regular nodes.
+
+Explain the roles of each type of node and why it has to be like that.
 
 ### 1.1.2. Throughput analysis
+Perform detailed benchmarking experiments to determine the maximum throughput of the network and identify the bottlenecks, to be able to define a strategy and concrete actiosn to overcome the bottlenecks.
 
 * With different validator set sizes
 * With different block sizes
 * With different size of validator machines
 
 ### 1.1.3. Regular node technical requirements
+Define the Regular node technical requirements based on extensive testing.
 
 * Compute
 	* CPU and memory requirements
@@ -45,6 +50,7 @@ What is the right number of Validator nodes that Alastria should use? For exampl
 ## 1.2. Installation and Configuration
 
 ### 1.2.1. Documentation on Github
+Improve documentation about all the subjects described below.
 
 ### 1.2.2. Regular node
 
