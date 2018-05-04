@@ -3,7 +3,7 @@ These are the tasks that are currently planned in the Alastria Core Platform. Th
 # Release 1 (June 2018)
 The details and the tracking of the tasks can be seen in the Alastria Core Platform project management tool: [Alastria Platform Core Team Epics](https://tree.taiga.io/project/marcossanlab-alastria-platform/epics)
 
-# Release 2
+# Release 2 (October 2018)
 
 ## 2.1. Improve Permissioning mechanism
 
