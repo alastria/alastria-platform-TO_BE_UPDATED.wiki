@@ -33,4 +33,4 @@ Without entering into details, these are the main lines where we are working, an
 * Improve and simplify the processes for installation and configuration of nodes. The objective is that they be as automatic as possible and that they support the major deployment infrastructures available on the market, wether cloud providers or on-premises.
 * Improve the monitoring systems, and specially the Decentralized Network Administration tools, which will allow the implementation of a true Decentralized Governance Model of the Alastria network, required in a Public-Permissioned blockchain network. They are also critical components which will enable us to comply with the objectives and policies defined in the Resiliency Commission of Alastria.
 
-If you want to see what are the activities going on of the Core Platform, please visit the project's management tool: <https://tree.taiga.io/project/marcossanlab-alastria-platform/epics>.
+If you want to see what are the activities going on of the Core Platform, please visit the project's management tool: [Alastria Core Platform Epics](https://tree.taiga.io/project/marcossanlab-alastria-platform/epics).
