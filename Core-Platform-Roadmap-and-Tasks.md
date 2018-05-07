@@ -17,4 +17,8 @@ We require an un-permissioning mechanism that is dynamic and that does not requi
 
 Implement a Validator Pool bigger than the current Validator set running the IBFT consensus protocol. Periodically exclude a node from the current Validator set, and include a node taken from the Validator Pool. Initially the algorithm will be round-robbin.
 
+## 2.4 Initial implementation of "bank of gas"
+
+Implement an initial version, to be enhanced with experience, of the "ban of gas", that is the mechanism to assign gas to the accounts of the members so they can execute transactions, while at the same time protecting the network from spam and DoS at the transaction level.
+
 ## 2.4. Naming Service
