@@ -1,6 +1,7 @@
 These are the tasks that are currently planned in the Alastria Core Platform. The release strategy is ["Time-based Releases"](https://wiki.documentfoundation.org/ReleasePlan), and there is much more detail on the tasks for the immediately upcoming release than for the following ones. The current release is Release 0, which provides an initial Testnet enough for developing and testing Ethereum-compatible Dapps.
 
-# 1. Release 1 (June 2018)
+# Release 1 (June 2018)
+The details and the tracking of the tasks can be seen in the Alastria Core Platform project management tool: [Alastria Platform Core Team Epics](https://tree.taiga.io/project/marcossanlab-alastria-platform/epics)
 
 ## 1.1. Network Architecture
 
@@ -152,14 +153,8 @@ We require an un-permissioning mechanism that is dynamic and that does not requi
 
 Implement a Validator Pool bigger than the current Validator set running the IBFT consensus protocol. Periodically exclude a node from the current Validator set, and include a node taken from the Validator Pool. Initially the algorithm will be round-robbin.
 
+## 2.4 Initial implementation of "bank of gas"
+
+Implement an initial version, to be enhanced with experience, of the "ban of gas", that is the mechanism to assign gas to the accounts of the members so they can execute transactions, while at the same time protecting the network from spam and DoS at the transaction level.
+
 ## 2.4. Naming Service
-
-# 3. Policies
-
-## 3.1. Selection policy of Validator nodes
-
-What is the policy for determining the entities that operate Validator nodes in Alastria. The technical and operational requirements are not enough, and Alastria needs an additional â€œpoliticalâ€ policy. For example, it would not be desirable that all validator nodes are banks, as this could undermine the trust of the rest of the nodes in the true decentralized properties of the network. That is, diversity has to be maximized and the probability of collusion minimized, while complying with the technical and operational requirements. Additionally, if for example the optimum number of validator nodes is 20 and we have more than 20 entities willing to be a validator node, what is the policy for selecting just 20? As another example, if a better suited validator node (for â€œpoliticalâ€ reasons) asks at some time to become a validator, do we replace an existing one? What is the policy for doing the selection?
-
-## 3.2. Operating policy for a Validator node
-
-## 3.3. Operating policy for a Regular node
