@@ -1,83 +1,53 @@
 These are the tasks that are currently planned in the Alastria Core Platform. The release strategy is ["Time-based Releases"](https://wiki.documentfoundation.org/ReleasePlan), and there is much more detail on the tasks for the immediately upcoming release than for the following ones. The current release is Release 0, which provides an initial Testnet stable enough for developing and testing Ethereum-compatible Dapps and Quorum-compatible Dapps.
 
-# Release 1 (June 2018)
-The details and the tracking of the tasks can be seen in the Alastria Core Platform project management tool: [Alastria Platform Core Team Epics](https://tree.taiga.io/project/marcossanlab-alastria-platform/epics)
+# Release 1 (July 2018)
+The details and the tracking of the tasks can be seen in the Alastria Core Platform project management tool: [Alastria Platform Core Team Epics](https://tree.taiga.io/project/marcossanlab-alastria-platform/epics).
 
-## 1.1. Network Architecture
+Below we describe in more detail the contents of the release.
 
-### 1.1.1. Overall network architecture
-Describe the Alastria network architecture, based on a reduced set of Validator nodes and and extended set of Regular nodes.
+## Installation and Configuration of the nodes
 
-Explain the roles of each type of node and why it has to be like that.
+### Documentation on Github
+Improve documentation in <https://github.com/alastria/alastria-node> about all the subjects described below.
 
-### 1.1.2. Throughput analysis
-Perform detailed benchmarking experiments to determine the maximum throughput of the network and identify the bottlenecks, to be able to define a strategy and concrete actiosn to overcome the bottlenecks.
+### Installation of a Regular node
 
-* With different validator set sizes
-* With different block sizes
-* With different size of validator machines
+#### Node installation
+Scripts for Ubuntu, CentOS and Red Hat Enterprise Linux 7.4.
 
-### 1.1.3. Regular node technical requirements
-Define the Regular node technical requirements based on extensive testing.
+Experimental version of a Docker image.
 
-* Compute
-	* CPU and memory requirements
-* Storage
-	* Storage requirements
-	* Checkpointing mechanism
-* Network
-	* Network requirements
-	* Ports and firewall considerations
+#### Node inclusion into the Testnet
+Simple manual procedure based on a Pull Request to the <https://github.com/alastria/alastria-node> repository.
 
-### 1.1.4. Validator node technical requirements
+#### Verification that node works with network
+Simple verification tests that the node works and that is actually connected to the testnet.
 
-What are the technical requirements (sizing for CPU, memory, disk) for the Validator nodes. In general, the fastest the machine, the faster the consensus algorithm can run and greater the throughput of the network. However, a very big throughput on the validator set may require bigger machines in the Regular nodes, to keep up with the network. In other words, it could happen that a given regulator node can not execute transactions and commit blocks at the speed at which the validator set generates blocks.
+### Installation of a Validator node
 
-* Compute
-	* CPU and memory requirements
-* Storage
-	* Storage requirements
-* Network
-	* Physical structure of validator network
+#### Node installation
+Scripts for Ubuntu, CentOS and Red Hat Enterprise Linux 7.4.
 
-		What is the physical architecture of the communications network among validator nodes and what are the minimum requirements for speed, latency and reliability of the communication links among the Validator nodes? How does it affect the consensus algorithm, specifically to the ability of configuring low block making times?
-	* Network requirements
-	* Ports and firewall considerations
+Experimental version of a Docker image.
 
-### 1.1.5. Number of Validator nodes
+#### Node inclusion into the Validator set
+For node owners: simple manual procedure based on a Pull Request to the <https://github.com/alastria/alastria-node> repository.
 
-What is the right number of Validator nodes that Alastria should use? For example, the minimum number for having some BFT protection is 4, and this maximizes performance, but provides the minimum level of safety and decentralization.
+For the admins of the current Validator set: centralized automatic process for voting the inclusion of the new node.
 
-## 1.2. Installation and Configuration
+#### Verification that node works with network
+Simple verification tests that the node works and that is actually connected to the testnet and acting as Validator.
 
-### 1.2.1. Documentation on Github
-Improve documentation about all the subjects described below.
-
-### 1.2.2. Regular node
-
-* Node installation
-* Request inclusion
-* Verification that node works with network
-	* At node level
-	* At global network level
-
-### 1.2.3. Validator node
-
-* Node installation
-* Request inclusion in Validator set
-* Verification that node works in network
-	* At node level
-	* At global network level
-
-## 1.3. Network Monitoring
+## Network Monitoring
 
 ### 1.3.1. Approach to network monitoring
+Description of the approach to network monitoring in this release of the testnet. Specially taking into account the following:
 
 * Cyber-security considerations
 * Performance considerations
 * Requirements on each node
 
-### 1.3.2. Whole network
+### Monitoring the whole network
 
 * Dashboard
 * Detect violations of permissioning policy
