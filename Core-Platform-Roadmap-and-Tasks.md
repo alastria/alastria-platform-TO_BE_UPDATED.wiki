@@ -5,6 +5,15 @@ The details and the tracking of the tasks can be seen in the Alastria Core Platf
 
 Below we describe in more detail the contents of the release.
 
+## Network Architecture
+
+### Description of the network Architecture
+
+### Operations of the Network
+* Add a new Regular node
+* Add a Validator node
+* Operations in case of Validator node failure
+
 ## Installation and Configuration of the nodes
 
 ### Documentation on Github
@@ -108,6 +117,10 @@ Description of the approach to network monitoring in this release of the testnet
 ### 1.5.3. Re-inclusion of Validator node
 
 ## 1.6. Global incident management
+
+### Reporting from members of Alastria
+
+### Process for responding to incidents
 
 # 2. Release 2
 
