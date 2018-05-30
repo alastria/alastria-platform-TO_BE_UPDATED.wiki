@@ -2,7 +2,7 @@
 * [Welcome](https://github.com/alastria/alastria-platform/wiki#welcome-to-the-alastria-platform-wiki)
 * [For Dapp developers](https://github.com/alastria/alastria-platform/wiki#you-want-to-know-how-to-develop-and-deploy-dapps-on-the-alastria-testnet)
 * [About the problems that Alastria is solving](https://github.com/alastria/alastria-platform/wiki#you-want-to-know-what-are-the-technical-problems-that-alastria-is-solving-how-we-are-approaching-them-and-what-are-the-challenges-for-a-network-like-alastria)
-* [How to collaborate in the infrastructure](https://github.com/alastria/alastria-platform/wiki#you-want-to-collaborate-in-building-the-infrastucture-that-powers-alastria-and-allows-running-dapps)
+* [How to collaborate in the infrastructure](https://github.com/alastria/alastria-platform/wiki#you-want-to-collaborate-in-building-the-infrastructure-that-powers-alastria-and-allows-running-dapps)
 
 ### [Alastria Testnet for Dapp developers](https://github.com/alastria/alastria-platform/wiki/Alastria-Testnet-for-Dapp-developers)
 * [Introduction](https://github.com/alastria/alastria-platform/wiki/Alastria-Testnet-for-Dapp-developers#introduction)
